@@ -3,9 +3,8 @@ import { useState, useEffect } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { motion, AnimatePresence } from 'framer-motion'
-import { Menu, X } from 'lucide-react'
+import { Menu, X, MessageCircle } from 'lucide-react'
 import { cn } from '@/lib/utils'
-import { WhatsAppCTA } from '@/components/ui/WhatsAppCTA'
 
 const navLinks = [
   { name: 'Home', href: '/' },
@@ -13,7 +12,6 @@ const navLinks = [
   { name: 'Menu', href: '/menu' },
   { name: 'Gallery', href: '/gallery' },
   { name: 'About', href: '/about' },
-  { name: 'Testimonials', href: '/testimonials' },
   { name: 'Contact', href: '/contact' },
 ]
 
@@ -23,53 +21,61 @@ export function Navbar() {
   const pathname = usePathname()
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50)
-    }
+    const handleScroll = () => setIsScrolled(window.scrollY > 10)
     window.addEventListener('scroll', handleScroll)
     return () => window.removeEventListener('scroll', handleScroll)
   }, [])
 
-  // Close mobile menu on route change
-  useEffect(() => {
-    setIsMobileMenuOpen(false)
-  }, [pathname])
+  useEffect(() => { setIsMobileMenuOpen(false) }, [pathname])
 
   return (
     <>
       <nav
         className={cn(
-          'fixed inset-x-0 top-0 z-50 transition-all duration-300',
-          isScrolled ? 'bg-charcoal/90 py-4 backdrop-blur-md shadow-lg shadow-black/20' : 'bg-transparent py-6'
+          'fixed inset-x-0 top-0 z-50 transition-all duration-300 bg-white border-b border-[#E5E7EB]',
+          isScrolled ? 'h-[80px] shadow-sm' : 'h-[80px]'
         )}
       >
-        <div className="container mx-auto px-6 max-w-7xl flex items-center justify-between">
-          <Link href="/" className="text-2xl font-display font-bold text-white tracking-widest">
-            ANWAR'S <span className="text-royal-red">ROYAL</span>
+        <div className="container mx-auto px-6 max-w-7xl h-full flex items-center justify-between">
+          {/* Logo */}
+          <Link href="/" className="flex flex-col leading-none group shrink-0">
+            <span className="text-2xl font-heading font-700 text-[#E31E24] tracking-tight">
+              ANWAR&apos;S ROYAL
+            </span>
+            <span className="text-[10px] font-heading font-500 tracking-[0.25em] text-[#4B5563] uppercase mt-1">
+              Catering &amp; Events
+            </span>
           </Link>
 
-          {/* Desktop Nav */}
-          <div className="hidden lg:flex items-center gap-8">
-            <div className="flex items-center gap-6">
+          {/* Desktop menu */}
+          <div className="hidden lg:flex items-center gap-10">
+            <div className="flex items-center gap-8">
               {navLinks.map((link) => (
                 <Link
                   key={link.name}
                   href={link.href}
                   className={cn(
-                    'nav-link text-[13px] font-semibold tracking-widest uppercase',
-                    pathname === link.href ? 'text-gold' : 'text-pearl'
+                    'text-[16px] font-heading font-600 transition-colors',
+                    pathname === link.href ? 'text-[#E31E24]' : 'text-[#0A0A0A] hover:text-[#E31E24]'
                   )}
                 >
                   {link.name}
                 </Link>
               ))}
             </div>
-            <WhatsAppCTA label="Enquire Now" className="text-sm px-5 py-2.5" />
+            <Link
+              href="https://wa.me/91XXXXXXXXXX"
+              target="_blank"
+              className="flex items-center gap-2 bg-[#10B981] text-white font-heading font-700 text-[14px] px-6 h-[40px] rounded-lg hover:bg-opacity-90 transition-all shadow-sm"
+            >
+              <MessageCircle size={18} fill="currentColor" />
+              WhatsApp
+            </Link>
           </div>
 
-          {/* Mobile Menu Toggle */}
+          {/* Mobile toggle */}
           <button
-            className="lg:hidden text-white hover:text-gold transition-colors"
+            className="lg:hidden text-[#E31E24] p-1"
             onClick={() => setIsMobileMenuOpen(true)}
             aria-label="Open Menu"
           >
@@ -78,58 +84,53 @@ export function Navbar() {
         </div>
       </nav>
 
-      {/* Mobile Menu Overlay */}
+      {/* Mobile Overlay */}
       <AnimatePresence>
         {isMobileMenuOpen && (
           <motion.div
-            initial={{ opacity: 0, y: '-100%' }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: '-100%' }}
-            transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-            className="fixed inset-0 z-[100] flex flex-col bg-obsidian px-6 py-8"
+            initial={{ opacity: 0, x: '100%' }}
+            animate={{ opacity: 1, x: 0 }}
+            exit={{ opacity: 0, x: '100%' }}
+            transition={{ duration: 0.3, ease: 'easeOut' }}
+            className="fixed inset-0 z-[100] flex flex-col bg-white"
           >
-            <div className="flex justify-between items-center mb-12">
-              <Link href="/" className="text-2xl font-display font-bold text-white tracking-widest">
-                ANWAR'S <span className="text-royal-red">ROYAL</span>
+            <div className="h-[64px] flex justify-between items-center px-6 border-b border-[#E5E7EB]">
+              <Link href="/" className="flex flex-col leading-none">
+                <span className="text-xl font-heading font-700 text-[#E31E24]">
+                  ANWAR&apos;S ROYAL
+                </span>
               </Link>
               <button
-                className="text-white hover:text-royal-red transition-colors"
+                className="text-[#0A0A0A] p-1 border border-gray-100 rounded"
                 onClick={() => setIsMobileMenuOpen(false)}
                 aria-label="Close Menu"
               >
-                <X size={32} />
+                <X size={28} />
               </button>
             </div>
 
-            <div className="flex flex-col gap-6 flex-1 justify-center items-center">
-              {navLinks.map((link, i) => (
-                <motion.div
+            <div className="flex flex-col p-6 gap-2">
+              {navLinks.map((link) => (
+                <Link
                   key={link.name}
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.1 + i * 0.05, duration: 0.5 }}
+                  href={link.href}
+                  className={cn(
+                    'block py-4 text-xl font-heading font-700 border-b border-[#F3F4F6]',
+                    pathname === link.href ? 'text-[#E31E24]' : 'text-[#0A0A0A]'
+                  )}
                 >
-                  <Link
-                    href={link.href}
-                    className={cn(
-                      'text-3xl font-display tracking-widest uppercase',
-                      pathname === link.href ? 'text-gold' : 'text-white'
-                    )}
-                  >
-                    {link.name}
-                  </Link>
-                </motion.div>
+                  {link.name}
+                </Link>
               ))}
+              <Link
+                href="https://wa.me/91XXXXXXXXXX"
+                target="_blank"
+                className="mt-6 flex items-center justify-center gap-2 bg-[#10B981] text-white font-heading font-700 text-lg py-4 rounded-xl"
+              >
+                <MessageCircle size={24} fill="currentColor" />
+                WhatsApp Us Now
+              </Link>
             </div>
-            
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 0.4 }}
-              className="mt-auto flex justify-center pb-8"
-            >
-              <WhatsAppCTA className="w-full justify-center max-w-sm" />
-            </motion.div>
           </motion.div>
         )}
       </AnimatePresence>

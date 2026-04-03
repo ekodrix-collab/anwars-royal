@@ -1,4 +1,12 @@
-import { SiteSettings } from '@/lib/types/database'
+export interface SiteSettings {
+  site_name?: string
+  logo_url?: string
+  contact_phone?: string
+  address?: string
+  facebook_url?: string
+  instagram_url?: string
+  twitter_url?: string
+}
 
 interface JsonLdProps {
   settings: Partial<SiteSettings>

@@ -1,7 +1,7 @@
 import { HeroSection } from '@/components/sections/HeroSection'
 import { StatsBar } from '@/components/sections/StatsBar'
 import { ServicesGrid } from '@/components/sections/ServicesGrid'
-import { FeaturedEvents } from '@/components/sections/FeaturedEvents'
+import { FeaturedGallery } from '@/components/sections/FeaturedGallery'
 import { WhyChooseUs } from '@/components/sections/WhyChooseUs'
 import { MenuTeaser } from '@/components/sections/MenuTeaser'
 import { TestimonialsCarousel } from '@/components/sections/TestimonialsCarousel'
@@ -14,7 +14,7 @@ export default function Home() {
       <HeroSection />
       <StatsBar />
       <ServicesGrid />
-      <FeaturedEvents />
+      <FeaturedGallery />
       <WhyChooseUs />
       <MenuTeaser />
       <TestimonialsCarousel />

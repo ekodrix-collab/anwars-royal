@@ -1,45 +1,38 @@
-'use client'
-import * as React from 'react'
-import { motion } from 'framer-motion'
 import { cn } from '@/lib/utils'
 
 interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
-  variant?: 'primary' | 'ghost' | 'gold' | 'outline'
+  variant?: 'primary' | 'outline' | 'ghost' | 'white-red'
   size?: 'sm' | 'md' | 'lg'
+  children: React.ReactNode
+  className?: string
 }
 
-const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
-  ({ className, variant = 'primary', size = 'md', ...props }, ref) => {
-    const variants = {
-      primary: 'bg-royal-red text-white hover:bg-royal-red-deep',
-      ghost: 'bg-transparent border border-white text-white hover:bg-white hover:text-obsidian',
-      gold: 'bg-gold text-obsidian hover:bg-gold-light',
-      outline: 'bg-transparent border border-royal-red text-royal-red hover:bg-royal-red hover:text-white',
-    }
+export function Button({
+  variant = 'primary',
+  size = 'md',
+  children,
+  className,
+  ...props
+}: ButtonProps) {
+  const base =
+    'inline-flex items-center justify-center gap-2 font-heading font-700 rounded-xl transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E31E24] focus-visible:ring-offset-2 disabled:opacity-50'
 
-    const sizes = {
-      sm: 'px-4 py-2 text-sm',
-      md: 'px-6 py-3 text-base',
-      lg: 'px-8 py-4 text-lg',
-    }
-
-    return (
-      <motion.button
-        ref={ref}
-        whileHover={{ scale: 1.02 }}
-        whileTap={{ scale: 0.98 }}
-        transition={{ type: 'spring', stiffness: 400, damping: 10 }}
-        className={cn(
-          'inline-flex items-center justify-center rounded-sm font-body font-semibold uppercase tracking-wider transition-colors disabled:opacity-50 disabled:pointer-events-none',
-          variants[variant],
-          sizes[size],
-          className
-        )}
-        {...props}
-      />
-    )
+  const variants = {
+    primary: 'bg-[#E31E24] text-white hover:bg-[#B91419] shadow-sm shadow-[#E31E24]/25',
+    outline: 'border-2 border-[#E31E24] text-[#E31E24] hover:bg-[#E31E24] hover:text-white',
+    ghost:   'text-[#E31E24] hover:text-[#B91419] underline-offset-2 hover:underline',
+    'white-red': 'bg-white text-[#E31E24] hover:bg-[#FEF2F2] shadow-sm',
   }
-)
-Button.displayName = 'Button'
 
-export { Button }
+  const sizes = {
+    sm: 'text-xs px-4 py-2',
+    md: 'text-sm px-5 py-2.5',
+    lg: 'text-sm px-7 py-3.5',
+  }
+
+  return (
+    <button className={cn(base, variants[variant], sizes[size], className)} {...props}>
+      {children}
+    </button>
+  )
+}

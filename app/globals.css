@@ -1,53 +1,43 @@
 @import "tailwindcss";
 
 @theme inline {
-  /* Brand Colors */
-  --color-royal-red: #C8102E;
-  --color-royal-red-deep: #9B0D22;
-  --color-royal-crimson: #E8192C;
+  /* ═══════════════════════════════════════════════
+     ANWAR'S ROYAL — ROYAL RED BRAND PALETTE
+     Strict adherence to #E31E24
+     ═══════════════════════════════════════════════ */
+  --color-primary: #E31E24;
+  --color-primary-dark: #B91419;
+  --color-primary-light: #FF4449;
+  --color-primary-wash: #FEF2F2;
 
-  --color-obsidian: #0A0A0A;
-  --color-charcoal: #1A1A1A;
-  --color-iron: #2C2C2C;
-  --color-ash: #6B6B6B;
-  --color-pearl: #F5F0EA;
-  
-  --color-gold: #C9A84C;
-  --color-gold-light: #E8C97A;
-
-  --color-success: #2ECC71;
-  --color-error: #E74C3C;
+  --color-brand-cream: #FFF8F3;
+  --color-brand-warm: #FFFBF8;
+  --color-brand-black: #0A0A0A;
+  --color-brand-grey: #4B5563;
+  --color-brand-border: #E5E7EB;
+  --color-brand-success: #10B981;
 
   /* Typography */
-  --font-display: 'Cormorant Garamond', serif;
-  --font-body: 'DM Sans', sans-serif;
-  --font-accent: 'Cinzel', serif;
+  --font-heading: "Poppins", sans-serif;
+  --font-body: "Inter", sans-serif;
 
-  /* Animation Easing */
+  /* Easing */
   --ease-brand: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 :root {
-  --background: #0A0A0A;
-  --foreground: #F5F0EA;
+  --background: #FFFFFF;
+  --foreground: #1A1A1A;
 }
 
-/* Global Transitions */
-a, button, [role="button"] {
-  transition: color 0.2s ease, background-color 0.2s ease,
-              border-color 0.2s ease, opacity 0.2s ease,
-              transform 0.25s var(--ease-brand),
-              box-shadow 0.2s ease;
-}
-
-/* Smooth Scroll & Rendering */
 html {
   scroll-behavior: smooth;
-  background: var(--color-obsidian);
+  background: #FFFFFF;
 }
 
 * {
   overflow-anchor: none;
+  box-sizing: border-box;
 }
 
 body {
@@ -59,67 +49,77 @@ body {
   font-family: var(--font-body);
 }
 
-/* Image Optimization */
 img {
   display: block;
   max-width: 100%;
   height: auto;
 }
 
-/* Custom Scrollbar */
-::-webkit-scrollbar {
-  width: 6px;
-}
-::-webkit-scrollbar-track {
-  background: var(--color-obsidian);
-}
-::-webkit-scrollbar-thumb {
-  background: var(--color-royal-red);
-  border-radius: 3px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: var(--color-royal-red-deep);
+/* Global button/link transitions */
+a, button, [role="button"] {
+  transition: color 0.2s ease, background-color 0.2s ease,
+              border-color 0.2s ease, opacity 0.2s ease,
+              transform 0.22s var(--ease-brand),
+              box-shadow 0.2s ease;
 }
 
-/* Selection Color */
-::selection {
-  background: var(--color-royal-red);
-  color: #FFFFFF;
+/* Scrollbar */
+::-webkit-scrollbar        { width: 5px; }
+::-webkit-scrollbar-track  { background: #F3F4F6; }
+::-webkit-scrollbar-thumb  { background: #E31E24; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #B91419; }
+
+/* Selection */
+::selection { background: #E31E24; color: #FFFFFF; }
+
+/* Headings */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: #0A0A0A;
 }
 
-/* Nav link hover underline slide-in */
+/* Utility — section label */
+.section-label {
+  font-family: var(--font-heading);
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: #E31E24;
+}
+
+/* Nav link */
 .nav-link {
   position: relative;
   display: inline-block;
-  color: var(--color-pearl);
+  color: #1A1A1A;
   text-decoration: none;
+  font-weight: 600;
+  font-family: var(--font-heading);
 }
 .nav-link::after {
   content: '';
   position: absolute;
-  bottom: -4px;
-  left: 0;
-  width: 0;
-  height: 1px;
-  background: var(--color-gold);
-  transition: width 0.35s var(--ease-brand);
+  bottom: -3px; left: 0;
+  width: 0; height: 2px;
+  background: #E85D5D;
+  border-radius: 2px;
+  transition: width 0.3s var(--ease-brand);
 }
-.nav-link:hover::after {
-  width: 100%;
+.nav-link:hover::after,
+.nav-link.active::after { width: 100%; }
+.nav-link.active         { color: #E85D5D; }
+
+/* Diagonal clip for hero */
+.clip-diagonal {
+  clip-path: polygon(0 0, 90% 0, 100% 100%, 0 100%);
 }
 
-/* Typography Overrides */
-h1, h2, h3, h4, h5, h6 {
-  font-family: var(--font-display);
-  font-weight: 600;
-  line-height: 1.1;
-  letter-spacing: -0.02em;
-}
-
-.section-label {
-  font-family: var(--font-accent);
-  font-size: 12px;
-  text-transform: uppercase;
-  letter-spacing: 0.25em;
-  color: var(--color-gold);
+@media (max-width: 1023px) {
+  .clip-diagonal {
+    clip-path: none;
+  }
 }

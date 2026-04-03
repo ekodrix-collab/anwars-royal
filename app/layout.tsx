@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { Cormorant_Garamond, DM_Sans, Cinzel } from 'next/font/google'
+import { Poppins, Inter } from 'next/font/google'
 import './globals.css'
 import LenisProvider from '@/components/providers/LenisProvider'
 import GSAPProvider from '@/components/providers/GSAPProvider'
@@ -10,22 +10,16 @@ import { WhatsAppCTA } from '@/components/ui/WhatsAppCTA'
 import { JsonLd } from '@/components/SEO/JsonLd'
 import { createClient } from '@/lib/supabase/server'
 
-const cormorant = Cormorant_Garamond({
+const poppins = Poppins({
   subsets: ['latin'],
-  weight: ['300', '400', '600', '700'],
-  variable: '--font-display',
+  weight: ['400', '500', '600', '700', '800'],
+  variable: '--font-heading',
 })
 
-const dmSans = DM_Sans({
+const inter = Inter({
   subsets: ['latin'],
-  weight: ['400', '500', '600'],
+  weight: ['400', '500', '600', '700'],
   variable: '--font-body',
-})
-
-const cinzel = Cinzel({
-  subsets: ['latin'],
-  weight: ['400', '600'],
-  variable: '--font-accent',
 })
 
 export const metadata: Metadata = {
@@ -68,8 +62,8 @@ export default async function RootLayout({
   const { data: settings } = await supabase.from('site_settings').select('*').single()
 
   return (
-    <html lang="en" className={`${cormorant.variable} ${dmSans.variable} ${cinzel.variable}`}>
-      <body className="bg-obsidian text-pearl font-body selection:bg-royal-red selection:text-white">
+    <html lang="en" className={`${poppins.variable} ${inter.variable}`}>
+      <body className="bg-white text-[#0A0A0A] font-body selection:bg-[#E31E24] selection:text-white">
         <JsonLd settings={settings || {}} />
         <LenisProvider>
           <GSAPProvider>

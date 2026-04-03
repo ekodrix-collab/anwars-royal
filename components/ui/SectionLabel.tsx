@@ -1,5 +1,3 @@
-'use client'
-import { motion } from 'framer-motion'
 import { cn } from '@/lib/utils'
 
 interface SectionLabelProps {
@@ -9,16 +7,11 @@ interface SectionLabelProps {
 
 export function SectionLabel({ children, className }: SectionLabelProps) {
   return (
-    <motion.span
-      initial={{ opacity: 0, x: -20 }}
-      whileInView={{ opacity: 1, x: 0 }}
-      viewport={{ once: true }}
-      className={cn(
-        'font-accent text-[11px] font-semibold text-gold tracking-[0.25em] uppercase block mb-4',
-        className
-      )}
-    >
+    <div className={cn(
+      'inline-block bg-[#E31E24] text-white text-[12px] font-heading font-700 uppercase tracking-widest px-4 py-2 rounded-lg',
+      className
+    )}>
       {children}
-    </motion.span>
+    </div>
   )
 }

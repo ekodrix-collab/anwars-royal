@@ -1,74 +1,102 @@
 'use client'
-import { useEffect, useRef } from 'react'
+import { useEffect } from 'react'
 import { gsap } from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { SectionLabel } from '@/components/ui/SectionLabel'
-import { Button } from '@/components/ui/Button'
+import Link from 'next/link'
+import { ArrowRight } from 'lucide-react'
 
 export function HeroSection() {
-  const heroRef = useRef<HTMLDivElement>(null)
-  const bgRef = useRef<HTMLDivElement>(null)
-
   useEffect(() => {
-    gsap.registerPlugin(ScrollTrigger)
-    
     const tl = gsap.timeline({ defaults: { ease: 'power3.out' } })
-    tl.fromTo('.hero-eyebrow', { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.8, delay: 0.2 })
-      .fromTo('.hero-headline', { opacity: 0, y: 50 }, { opacity: 1, y: 0, duration: 1.0 }, '-=0.4')
-      .fromTo('.hero-sub',      { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.8 }, '-=0.6')
-      .fromTo('.hero-ctas',     { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.7 }, '-=0.5')
-
-    if (heroRef.current && bgRef.current) {
-      gsap.to(bgRef.current, {
-        yPercent: 30,
-        ease: 'none',
-        scrollTrigger: {
-          trigger: heroRef.current,
-          start: 'top top',
-          end: 'bottom top',
-          scrub: true,
-        },
-      })
-    }
+    tl.from('.hero-left', { x: -60, opacity: 0, duration: 1 })
+      .from('.hero-right-img', { scale: 1.1, opacity: 0, duration: 0.8, stagger: 0.15 }, '-=0.5')
+      .from('.hero-content > *', { y: 30, opacity: 0, duration: 0.6, stagger: 0.1 }, '-=0.6')
   }, [])
 
   return (
-    <section ref={heroRef} className="relative min-h-[95vh] flex items-center justify-center overflow-hidden pt-20">
-      <div 
-        ref={bgRef} 
-        className="absolute -top-[20%] left-0 w-full h-[140%] z-0"
-        style={{
-          backgroundImage: 'url("https://picsum.photos/seed/catering1/1920/1080")',
-          backgroundSize: 'cover',
-          backgroundPosition: 'center',
-        }}
-      >
-        <div className="absolute inset-0 bg-obsidian/75" />
-      </div>
-
-      <div className="container relative z-10 mx-auto px-6 max-w-7xl text-center flex flex-col items-center">
-        <div className="hero-eyebrow opacity-0">
-          <SectionLabel>KERALA'S FINEST CATERING EXPERIENCE</SectionLabel>
+    <section className="relative min-h-screen lg:min-h-[100vh] flex flex-col pt-[80px] overflow-hidden bg-white">
+      <div className="flex flex-col lg:flex-row flex-1">
+        
+        {/* LEFT: RED CONTENT BLOCK (55%) */}
+        <div className="hero-left relative flex items-center bg-[#E31E24] w-full lg:w-[55%] px-6 md:px-20 py-20 lg:py-0">
+          {/* Subtle background pattern */}
+          <div 
+            className="absolute inset-0 opacity-[0.05] pointer-events-none"
+            style={{
+              backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60'%3E%3Ccircle cx='30' cy='30' r='8' fill='white'/%3E%3Ccircle cx='10' cy='10' r='4' fill='white'/%3E%3Ccircle cx='50' cy='50' r='4' fill='white'/%3E%3C/svg%3E")`,
+              backgroundSize: '60px 60px',
+            }}
+          />
+          
+          <div className="relative z-10 max-w-xl hero-content">
+            <span className="inline-block text-white/60 font-heading font-600 text-[12px] uppercase tracking-[0.2em] mb-6">
+              CALICUT · EST. 2008
+            </span>
+            
+            <h1 className="text-[36px] md:text-[56px] font-heading font-700 text-white leading-[1.1] mb-6 tracking-[-1px]">
+              Royal Feasts<br />Worth<br />Celebrating
+            </h1>
+            
+            <p className="text-[16px] md:text-[18px] font-body font-400 text-white/80 leading-relaxed mb-10 max-w-md">
+              Kerala&apos;s most trusted premium catering for celebrities &amp; corporate events since 2008.
+            </p>
+            
+            <div className="flex flex-col sm:flex-row gap-4 mb-12">
+              <Link 
+                href="/contact"
+                className="inline-flex items-center justify-center bg-white text-[#E31E24] font-heading font-700 text-[16px] h-[56px] px-8 rounded-lg hover:bg-[#FEF2F2] transition-colors shadow-strong shadow-black/10"
+              >
+                Get Free Quote
+              </Link>
+              <Link 
+                href="/menu"
+                className="inline-flex items-center justify-center border-2 border-white text-white font-heading font-600 text-[16px] h-[56px] px-8 rounded-lg hover:bg-white/10 transition-colors"
+              >
+                View Menu <ArrowRight className="ml-2" size={20} />
+              </Link>
+            </div>
+            
+            {/* Stats badges */}
+            <div className="flex gap-4">
+              {[
+                { val: '500+', label: 'Events' },
+                { val: '15+', label: 'Years' },
+                { val: 'VIP', label: 'Trusted' },
+              ].map((s) => (
+                <div key={s.label} className="bg-white rounded-lg p-4 min-w-[100px] shadow-medium">
+                  <div className="text-[#E31E24] font-heading font-700 text-[20px] leading-tight">{s.val}</div>
+                  <div className="text-[#4B5563] font-body text-[12px] uppercase tracking-wide mt-1">{s.label}</div>
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
-        
-        <h1 className="hero-headline opacity-0 text-5xl md:text-7xl lg:text-[80px] leading-[1.1] font-display font-bold text-white mb-6 max-w-5xl mx-auto">
-          Royal Feasts,<br />Unforgettable Events.
-        </h1>
-        
-        <p className="hero-sub opacity-0 text-pearl max-w-2xl mx-auto mb-10 text-lg md:text-xl leading-relaxed">
-          From intimate family celebrations to grand wedding banquets — we craft culinary experiences that guests remember for a lifetime.
-        </p>
-        
-        <div className="hero-ctas opacity-0 flex flex-col sm:flex-row gap-4 justify-center">
-          <Button variant="primary">Plan Your Event</Button>
-          <Button variant="ghost">Explore Our Menu</Button>
-        </div>
-      </div>
 
-      <div className="absolute bottom-10 left-1/2 -translate-x-1/2 z-10 animate-bounce">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-white opacity-50">
-          <path d="m6 9 6 6 6-6"/>
-        </svg>
+        {/* RIGHT: IMAGE GRID (45%) */}
+        <div className="hero-right flex flex-col w-full lg:w-[45%] p-2 bg-white relative">
+          <div className="grid grid-cols-2 gap-2 h-full">
+            <div className="hero-right-img relative overflow-hidden h-[400px] lg:h-auto border-[4px] border-white shadow-medium rounded-lg">
+              <img 
+                src="https://picsum.photos/seed/anwar-event1/800/800" 
+                alt="Royal Event Setup" 
+                className="w-full h-full object-cover"
+              />
+            </div>
+            <div className="hero-right-img relative overflow-hidden h-[400px] lg:h-auto border-[4px] border-white shadow-medium rounded-lg">
+              <img 
+                src="https://picsum.photos/seed/anwar-food1/800/800" 
+                alt="Exquisite Food Display" 
+                className="w-full h-full object-cover"
+              />
+            </div>
+            <div className="hero-right-img col-span-2 relative overflow-hidden h-[300px] lg:h-auto border-[4px] border-white shadow-medium rounded-lg">
+              <img 
+                src="https://picsum.photos/seed/anwar-buffet1/1600/600" 
+                alt="Buffet Spread" 
+                className="w-full h-full object-cover"
+              />
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   )
